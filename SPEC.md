@@ -22,12 +22,12 @@ Mavik Drop derives a `256`-bit `AES-GCM` symmetric content key (`K_room`) strict
    ```
 4. Recipients decode `#<base64url(K_room)>` locally in browser/app memory.
 
-### 1.2 Short-Code + 4-Digit PIN Pairing
+### 1.2 Short-Code + 6-Digit PIN Pairing
 
-When pairing via a 6-character lookup code (e.g., `7K9-M2P`) and 4-digit PIN:
+When pairing via a 6-character lookup code (e.g., `7K9-M2P`) and 6-digit PIN:
 
 1. Normalize `cleanCode`: strip non-alphanumeric characters and uppercase (`^[A-Z0-9]{6}$`).
-2. Generate a random 4-digit numeric PIN (`1000..9999`) via CSPRNG.
+2. Generate a random 6-digit numeric PIN (`100000..999999`) via CSPRNG.
 3. Derive `K_room` locally using **PBKDF2-HMAC-SHA256**:
    - **Input keying material:** UTF-8(`${cleanCode}:${pin.trim()}`)
    - **Salt:** UTF-8(`MavikDrop-ShortCode-v1-${cleanCode}`)
@@ -81,12 +81,12 @@ Each chunk is encrypted independently with `AES-GCM-256` and a fresh CSPRNG `96`
 
 | Offset | Length | Type | Description |
 | :--- | :--- | :--- | :--- |
-| `0` | `2` bytes | `uint16` (Big-Endian) | Zero-based file index within the batch manifest |
-| `2` | `4` bytes | `uint32` (Big-Endian) | Zero-based chunk index within the file |
+| `0` | `2` bytes | `uint16` (Big-Endian) | Zero-based file index within the batch manifest (authenticated as AAD) |
+| `2` | `4` bytes | `uint32` (Big-Endian) | Zero-based chunk index within the file (authenticated as AAD) |
 | `6` | `12` bytes | `uint8[12]` | Fresh random `96`-bit AES-GCM IV (`nonce`) |
-| `18` | `N + 16` bytes | `bytes` | AES-GCM-256 ciphertext followed by the 16-byte authentication tag |
+| `18` | `N + 16` bytes | `bytes` | AES-GCM-256 ciphertext followed by the 16-byte authentication tag (bound to bytes `0..5` AAD) |
 
-Any chunk whose GCM tag fails verification is rejected immediately prior to writing to local storage (OPFS / SQLite).
+Any chunk whose GCM tag or header AAD fails verification is rejected immediately prior to writing to local storage (OPFS / SQLite).
 
 ---
 
