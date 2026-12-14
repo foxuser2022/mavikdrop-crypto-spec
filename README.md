@@ -7,7 +7,8 @@
 This repository publishes the **open cryptographic protocol, binary framing, and Ed25519 delivery receipt verification specification** for **[Mavik Drop](https://mavikdrop.com/)** — a zero-knowledge, browser-and-mobile peer-to-peer file transfer platform with zero unencrypted cloud storage.
 
 > **Live Service:** [https://mavikdrop.com/](https://mavikdrop.com/)  
-> **Public Receipt Verifier:** [https://mavikdrop.com/verify](https://mavikdrop.com/verify)
+> **Public Receipt Verifier:** [https://mavikdrop.com/verify](https://mavikdrop.com/verify)  
+> **Architecture Deep-Dive:** [How We Built a P2P File Transfer App That Resumes After Wi-Fi Drops Without Cloud Storage (Dev.to)](https://dev.to/fox_vision_tech/how-we-built-a-peer-to-peer-file-transfer-app-that-resumes-after-wi-fi-drops-without-cloud-storage-53li)
 
 ---
 
